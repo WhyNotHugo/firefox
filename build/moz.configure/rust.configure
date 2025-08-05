@@ -280,9 +280,14 @@ def rust_supported_targets(rustc):
     return data
 
 
+@imports('os')
 def detect_rustc_target(
     host_or_target, compiler_info, arm_target, rust_supported_targets
 ):
+    rustc_target = os.environ.get('RUST_TARGET')
+    if rustc_target:
+        return rustc_target
+
     # Rust's --target options are similar to, but not exactly the same
     # as, the autoconf-derived targets we use.  An example would be that
     # Rust uses distinct target triples for targetting the GNU C++ ABI
